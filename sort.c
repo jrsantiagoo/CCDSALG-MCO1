@@ -1,3 +1,4 @@
+#include "sort.h"
 // SLOW: Selection sort
 
 void selectionSort(int A[], int n)
