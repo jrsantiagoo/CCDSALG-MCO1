@@ -7,5 +7,8 @@
 
 int main()
 {
-    coordinates coordinates[32768];
+    pointsType points[32768];
+    int numPoints;
+
+    return 0;
 }

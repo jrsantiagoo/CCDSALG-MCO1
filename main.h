@@ -6,4 +6,4 @@ typedef struct
             y,
             angle;
 
-}coordinates;
+} pointsType;

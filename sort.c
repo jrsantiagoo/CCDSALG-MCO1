@@ -1,10 +1,11 @@
-#include "sort.h"
+#include "main.h"
 // SLOW: Selection sort
 
-void selectionSort(int A[], int n)
+void selectionSort(pointsType points, int n)
 {
     int i, j, min, temp;
 
+    /*
     for(i = 0; i < n - 1; i++)
     {
         min = i;
@@ -19,6 +20,7 @@ void selectionSort(int A[], int n)
             A[min] = temp;
         }
     }
+    */
 }
 
 // FAST: Quick Sort
