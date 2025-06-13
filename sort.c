@@ -1,4 +1,5 @@
 #include "main.h"
+#include "sort.h"
 
 void swapPoints(pointsType pointA, pointsType pointB)
 {
@@ -40,7 +41,3 @@ void selectionSort(pointsType points[], int n)
 }
 
 // FAST: Quick Sort
-
-/*
-    [insert code]
-*/
