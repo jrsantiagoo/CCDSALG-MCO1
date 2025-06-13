@@ -1,10 +1,19 @@
 #include "main.h"
+
+void swapPoints(pointsType pointA, pointsType pointB)
+{
+    pointsType temp;
+
+    temp = pointA;
+    pointA = pointB;
+    pointB = temp;
+}
+
 // SLOW: Selection sort
 
 void selectionSort(pointsType points[], int n)
 {
     int i, j, min;
-    pointsType temp;
 
     for(i = 0; i < n - 1; i++)
     {
@@ -26,11 +35,7 @@ void selectionSort(pointsType points[], int n)
         }
         
         if(min != i)
-        {
-            temp = points[i];
-            points[i] = points[min];
-            points[min] = temp;
-        }
+            swapPoints(points[i], points[min]);
     }
 }
 
