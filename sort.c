@@ -1,5 +1,7 @@
 #include "main.h"
 #include "sort.h"
+#include <stdlib.h>
+#include <time.h>
 
 void swapPoints(pointsType pointA, pointsType pointB)
 {
@@ -11,6 +13,7 @@ void swapPoints(pointsType pointA, pointsType pointB)
 }
 
 // SLOW: Selection sort
+
 
 void selectionSort(pointsType points[], int n)
 {
@@ -41,17 +44,29 @@ void selectionSort(pointsType points[], int n)
 }
 
 // FAST: Quick Sort
-void quicksort(pointsType points[], int n)
-{
-    int     i,
-            j,
-            pivot;
-    for (i = 0; i < n; i++)
-    {
-        
-    }
-}
+
+
+//Start by calling quicksortrecursive in main with parameters (points, 0, n-1)
 void quicksortrecursive(pointsType *points, int min, int max)
 {
-    
+    int pivot = partition(points, min, max);
+    quicksortrecursive(points, min, pivot - 1);
+    quicksortrecursive(points, pivot + 1, max);
+}
+
+int partition(pointsType *points, int min, int max)
+{
+    int     random = min + (rand() % (max - min)),
+            pivot = points[max].angle,
+            i = min,
+            j;
+    for (j = min; j < max; j++)
+    {
+        if (points[j].angle <= pivot)
+        {
+            swapPoints(points[i], points[j]);
+            i++;
+        }
+    }
+    return i;
 }
