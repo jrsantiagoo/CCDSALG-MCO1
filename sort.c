@@ -41,3 +41,17 @@ void selectionSort(pointsType points[], int n)
 }
 
 // FAST: Quick Sort
+void quicksort(pointsType points[], int n)
+{
+    int     i,
+            j,
+            pivot;
+    for (i = 0; i < n; i++)
+    {
+        
+    }
+}
+void quicksortrecursive(pointsType *points, int min, int max)
+{
+    
+}
