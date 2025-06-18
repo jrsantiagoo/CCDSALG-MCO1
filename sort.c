@@ -49,15 +49,17 @@ void selectionSort(pointsType points[], int n)
 //Start by calling quicksortrecursive in main with parameters (points, 0, n-1)
 void quicksortrecursive(pointsType *points, int min, int max)
 {
+    if (min < max)
+    {
     int pivot = partition(points, min, max);
     quicksortrecursive(points, min, pivot - 1);
     quicksortrecursive(points, pivot + 1, max);
+    }
 }
 
 int partition(pointsType *points, int min, int max)
 {
-    int     random = min + (rand() % (max - min)),
-            pivot = points[max].angle,
+    int     pivot = points[max].angle,
             i = min,
             j;
     for (j = min; j < max; j++)
