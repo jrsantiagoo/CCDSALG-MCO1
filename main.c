@@ -2,6 +2,7 @@
 #include <math.h>
 #include "main.h"
 #include "sort.c"
+#include "sort.h"
 #include "stack.c"
 
 

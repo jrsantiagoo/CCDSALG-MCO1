@@ -1,7 +1,5 @@
 #include "main.h"
 #include "sort.h"
-#include <stdlib.h>
-#include <time.h>
 
 void swapPoints(pointsType pointA, pointsType pointB)
 {
@@ -62,9 +60,31 @@ int partition(pointsType *points, int min, int max)
     int     pivot = points[max].angle,
             i = min,
             j;
+    
     for (j = min; j < max; j++)
     {
-        if (points[j].angle <= pivot)
+
+        if (points[j].angle == pivot)
+        {
+            if (points[j].angle == 90)
+            {
+                if (points[j].y > points[max].y)
+                {
+                    swapPoints(points[i], points[j]);
+                    i++;
+                }
+            }
+            else
+            {
+                if (points[j].x < points[j].x)
+                {
+                    swapPoints(points[i], points[j]);
+                    i++;
+                }
+            }
+        }
+
+        else if (points[j].angle < pivot)
         {
             swapPoints(points[i], points[j]);
             i++;
