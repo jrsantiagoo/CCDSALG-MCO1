@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <math.h>
 #include "main.h"
-//#include "sort.c"
+//#include "sort.c" temporarily commented para no error sa compilation
 //#include "sort.h"
 #include "stack.c"
 
