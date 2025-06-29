@@ -1,4 +1,3 @@
-#include "main.h"
 #include "sort.h"
 
 void swapPoints(pointsType pointA, pointsType pointB)
