@@ -56,8 +56,8 @@ void quicksortrecursive(pointsType *points, int min, int max)
 
 int partition(pointsType *points, int min, int max)
 {
-    int     pivot = points[max].angle,
-            i = min,
+    double  pivot = points[max].angle;
+    int     i = min,
             j;
     
     for (j = min; j < max; j++)

@@ -1,20 +1,36 @@
 #include <stdio.h>
-#include <math.h>
 //#include "main.h" temporarily commented para no error sa compilation
 //#include "sort.c" 
 //#include "sort.h"
-#include "stack.c"
+//#include "stack.c"
+#include "graham_scan1.c"
 
 int main()
 {
-    //pointsType points[MAX];
+    pointsType points[MAX];
     int numPoints;
-    stack pointStack;
-    create(&pointStack);
-    // running some tests
+    //stack pointStack;
 
+    //TESTING ANGLE CALCULATION
+    points[0].x = 0;
+    points[0].y = 0;
+    points[1].x = -5;
+    points[1].y = 1;
+    points[2].x = 1;
+    points[2].y = 2;
+    numPoints = 3;
+
+    calculateAngles(points, numPoints);
+
+    for(int i = 0; i < numPoints; i++)
+    {
+        printf("Angle %d: %lf\n", i + 1, points[i].angle);
+    }
+
+    /* TESTING STACKS
     pointsType temp;
-
+    
+    //create(&pointStack);
     //below should indicate stack is empty
     if (isEmpty(&pointStack))
         printf("Stack currently empty\n");
@@ -45,5 +61,7 @@ int main()
         printf("Stack currently empty\n");
     else  
         printf("Stack currently with elements\n");
+
+    */
     return 0;
 }
