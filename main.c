@@ -1,15 +1,15 @@
 #include <stdio.h>
-//#include "main.h" temporarily commented para no error sa compilation
+#include "main.h" //temporarily commented para no error sa compilation
 //#include "sort.c" 
 //#include "sort.h"
-//#include "stack.c"
+#include "stack.c"
 #include "graham_scan1.c"
 
 int main()
 {
     pointsType points[MAX];
     int numPoints;
-    //stack pointStack;
+    stack pointStack;
 
     //TESTING ANGLE CALCULATION
     points[0].x = 0;
@@ -27,10 +27,10 @@ int main()
         printf("Angle %d: %lf\n", i + 1, points[i].angle);
     }
 
-    /* TESTING STACKS
+    // TESTING STACKS
     pointsType temp;
     
-    //create(&pointStack);
+    create(&pointStack);
     //below should indicate stack is empty
     if (isEmpty(&pointStack))
         printf("Stack currently empty\n");
@@ -41,8 +41,8 @@ int main()
     point1.x = 1.0;
     point1.y = 2.0;
     pointsType point2;
-    point1.x = 3.0;
-    point1.y = 4.0;
+    point2.x = 3.0;
+    point2.y = 4.0;
 
     push(&pointStack, point1);
     printf("point 1 x coord: %lf\n", top(&pointStack).x);
@@ -62,6 +62,6 @@ int main()
     else  
         printf("Stack currently with elements\n");
 
-    */
+    //*/
     return 0;
 }

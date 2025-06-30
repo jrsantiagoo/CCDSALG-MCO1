@@ -1,4 +1,6 @@
-#include <stdio.h>
+#ifndef POINTS_H
+#define POINTS_H
+
 #define MAX 32768
 
 typedef struct
@@ -7,3 +9,5 @@ typedef struct
             y,
             angle;
 } pointsType;
+
+#endif
