@@ -1,12 +1,12 @@
 #include "sort.h"
 
-void swapPoints(pointsType pointA, pointsType pointB)
+void swapPoints(pointsType *pointA, pointsType *pointB)
 {
     pointsType temp;
 
-    temp = pointA;
-    pointA = pointB;
-    pointB = temp;
+    temp = *pointA;
+    *pointA = *pointB;
+    *pointB = temp;
 }
 
 // SLOW: Selection sort
@@ -36,7 +36,7 @@ void selectionSort(pointsType points[], int n)
         }
         
         if(min != i)
-            swapPoints(points[i], points[min]);
+            swapPoints(&points[i], &points[min]);
     }
 }
 
@@ -69,7 +69,7 @@ int partition(pointsType *points, int min, int max)
             {
                 if (points[j].y > points[max].y)
                 {
-                    swapPoints(points[i], points[j]);
+                    swapPoints(&points[i], &points[j]);
                     i++;
                 }
             }
@@ -77,7 +77,7 @@ int partition(pointsType *points, int min, int max)
             {
                 if (points[j].x < points[j].x)
                 {
-                    swapPoints(points[i], points[j]);
+                    swapPoints(&points[i], &points[j]);
                     i++;
                 }
             }
@@ -85,7 +85,7 @@ int partition(pointsType *points, int min, int max)
 
         else if (points[j].angle < pivot)
         {
-            swapPoints(points[i], points[j]);
+            swapPoints(&points[i], &points[j]);
             i++;
         }
     }
