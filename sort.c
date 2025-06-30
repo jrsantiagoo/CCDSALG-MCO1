@@ -26,12 +26,11 @@ void selectionSort(pointsType points[], int n)
 
             else if(points[j].angle == points[min].angle)
             {
-                if(points[j].angle < 90 || points[j].angle > 90)
-                    if(points[j].x < points[min].x)
+                if(points[j].angle == 90)
+                    if(points[j].y > points[min].y)
                         min = j;
-                
-                else if(points[j].y > points[min].y)
-                        min = j;
+                else if(points[j].x < points[min].x)
+                    min = j;
             }
         }
         
@@ -48,9 +47,9 @@ void quicksortrecursive(pointsType *points, int min, int max)
 {
     if (min < max)
     {
-    int pivot = partition(points, min, max);
-    quicksortrecursive(points, min, pivot - 1);
-    quicksortrecursive(points, pivot + 1, max);
+        int pivot = partition(points, min, max);
+        quicksortrecursive(points, min, pivot - 1);
+        quicksortrecursive(points, pivot + 1, max);
     }
 }
 
@@ -89,5 +88,8 @@ int partition(pointsType *points, int min, int max)
             i++;
         }
     }
+
+    swapPoints(&points[i], &points[max]);
+
     return i;
 }
