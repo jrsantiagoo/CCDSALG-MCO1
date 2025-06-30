@@ -1,6 +1,5 @@
 #include <math.h>
 #include "main.h"
-#define PI 3.14159265358979323846
 
 int findLowestPoint(pointsType points[], int n)
 {
@@ -31,7 +30,7 @@ void calculateAngles(pointsType points[], int n)
         }
         else if(points[i].x == points[0].x)
         {
-            points[i].angle = 90;
+            points[i].angle = RAD_OF_90;
         }
         else
         {

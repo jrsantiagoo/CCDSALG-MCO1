@@ -1,32 +1,87 @@
 #include <stdio.h>
 #include "main.h" //temporarily commented para no error sa compilation
-//#include "sort.c" 
-//#include "sort.h"
+#include "sort.c" 
+#include "sort.h"
 #include "stack.c"
 #include "graham_scan1.c"
+
+// just for checking
+void printPoints(pointsType points[], int n)
+{
+    for(int i = 0; i < n; i++)
+    {
+        printf("Point %d: (%.0lf,%.0lf), %.2lf\n", i+1, points[i].x, points[i].y, points[i].angle);
+    }
+    printf("\n");
+}
+
 
 int main()
 {
     pointsType points[MAX];
-    int numPoints;
+    int numPoints, low_ind;
     stack pointStack;
 
-    //TESTING ANGLE CALCULATION
-    points[0].x = 0;
-    points[0].y = 0;
-    points[1].x = -5;
-    points[1].y = 1;
-    points[2].x = 1;
-    points[2].y = 2;
-    numPoints = 3;
+    /*//non-colinear points
+    points[0].x = -1; points[0].y = 2;
+    points[1].x = -1; points[1].y = 3;
+    points[2].x = 1; points[2].y = 1;
+    points[3].x = -1; points[3].y = 1;
+    points[4].x = 0; points[4].y = 1; 
+    points[5].x = 0; points[5].y = 0;
+    points[6].x = 1; points[6].y = 0;
+    points[7].x = 1; points[7].y = 2;
+    numPoints = 8;
+    */
+
+    /* colinear points
+    points[0].x = 2; points[0].y = 2; //(2,2)
+    points[1].x = 0; points[1].y = 3; //(0,3)
+    points[2].x = 0; points[2].y = 1; //(0,1)
+    points[3].x = 0; points[3].y = 0; //(0,0)
+    points[4].x = -2; points[4].y = 2;//(-2,2)
+    points[5].x = 0; points[5].y = 2; //(0,2)
+    points[6].x = -1; points[6].y = 1;//(-1,1)
+    points[7].x = 1; points[7].y = 1; //(1,1)
+    numPoints = 8;
+    */
+
+    // lowest point not at (0,0)
+    points[0].x = 1; points[0].y = 1; //(1,1)
+    points[1].x = 0; points[1].y = -1; //(0,-1)
+    points[2].x = -1; points[2].y = 0; //(-1,0)
+    points[3].x = -1; points[3].y = -1; //(-1,-1)
+    points[4].x = -3; points[4].y = 1;//(-3,1)
+    points[5].x = -1; points[5].y = 1; //(-1,1)
+    points[6].x = -2; points[6].y = 0;//(-2,0)
+    points[7].x = 0; points[7].y = 0; //(0,0)
+    numPoints = 8;
+
+    printf("Initial:\n");
+    printPoints(points, numPoints);
+
+    low_ind = findLowestPoint(points, numPoints);
+    swapPoints(&points[0], &points[low_ind]);
+
+    printf("Moving Lowest Point:\n");
+    printPoints(points, numPoints);
 
     calculateAngles(points, numPoints);
 
-    for(int i = 0; i < numPoints; i++)
-    {
-        printf("Angle %d: %lf\n", i + 1, points[i].angle);
-    }
+    printf("Calculating Angles:\n");
+    printPoints(points, numPoints);
 
+    //selectionSort(points + 1, numPoints - 1);
+
+    //printf("Selection Sort:\n");
+    //printPoints(points, numPoints);
+
+    quicksortrecursive(points + 1, 0, numPoints-2);
+
+    printf("Quick Sort:\n");
+    printPoints(points, numPoints);
+
+    /*
     // TESTING STACKS
     pointsType temp;
     
@@ -62,6 +117,6 @@ int main()
     else  
         printf("Stack currently with elements\n");
 
-    //*/
+    */
     return 0;
 }

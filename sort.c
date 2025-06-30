@@ -26,9 +26,11 @@ void selectionSort(pointsType points[], int n)
 
             else if(points[j].angle == points[min].angle)
             {
-                if(points[j].angle == 90)
+                if(points[j].angle == RAD_OF_90)
+                {
                     if(points[j].y > points[min].y)
                         min = j;
+                }
                 else if(points[j].x < points[min].x)
                     min = j;
             }
@@ -64,7 +66,7 @@ int partition(pointsType *points, int min, int max)
 
         if (points[j].angle == pivot)
         {
-            if (points[j].angle == 90)
+            if (points[j].angle == RAD_OF_90)
             {
                 if (points[j].y > points[max].y)
                 {
