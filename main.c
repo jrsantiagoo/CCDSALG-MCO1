@@ -3,7 +3,7 @@
 #include "sort.c" 
 #include "sort.h"
 #include "stack.c"
-#include "graham_scan1.c"
+#include "graham_helpers.c"
 
 // just for checking
 void printPoints(pointsType points[], int n)
