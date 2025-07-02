@@ -127,7 +127,7 @@ int main()
         printf("Stack currently with elements\n");
 
     */
-    export(points);
+    import(points);
     textexport(points, 9);
     return 0;
 }
