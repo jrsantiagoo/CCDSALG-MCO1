@@ -67,7 +67,7 @@ void calculateAngles(pointsType points[], int n)
 */
 int CCW(pointsType A, pointsType B, pointsType C)
 {
-    float determinant = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x);
+    double determinant = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x);
 
     if (determinant < 0)
         return 0;
