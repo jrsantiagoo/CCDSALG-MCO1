@@ -54,7 +54,7 @@ int main()
     points[7].x = 1; points[7].y = 1; //(1,1)
     numPoints = 8;
     */
-/*
+
     // lowest point not at (0,0)
     points[0].x = 1; points[0].y = 1; //(1,1)
     points[1].x = 0; points[1].y = -1; //(0,-1)
@@ -127,7 +127,5 @@ int main()
         printf("Stack currently with elements\n");
 
     */
-    import(points);
-    textexport(points, 9);
     return 0;
 }
