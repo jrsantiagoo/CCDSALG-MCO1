@@ -16,15 +16,6 @@ void printPoints(pointsType points[], int n)
     printf("\n");
 }
 
-void textexport(pointsType points[], int n)
-{
-    printf("\n");
-    for(int i = 0; i < n; i++)
-    {
-        printf("Point %d: (%.0lf,%.0lf)\n", i+1, points[i].x, points[i].y);
-    }
-}
-
 int main()
 {
     pointsType points[MAX];
