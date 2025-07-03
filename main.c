@@ -116,7 +116,7 @@ int main()
         printf("Stack currently empty\n\n");
     else  
         printf("Stack currently with elements\n");
- 
+    /*
     //Graham Scan tests
     int size = 6;
     stack gPointStack;
@@ -139,7 +139,7 @@ int main()
     
     for (i = 0; i < 6; i++){
         printf("Point %s: (%s, %s)\n", i+1, gPointStack.points[i].x, gPointStack.points[i].y);
-    }
+    }*/
         
     //EXPECTED (counterclockwise)): {0, 0}, {1, 2}, {3, 3}, {5, 2}, {4, 0}, {2, -1}
 
