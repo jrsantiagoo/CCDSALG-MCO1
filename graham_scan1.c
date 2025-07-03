@@ -1,4 +1,7 @@
 #include "graham_scan1.h"
+#include "graham_helpers.c"
+#include "sort.c"
+#include "stack.c"
 
 /*  Finds the points of the vertices of the convex hull of a 
     given set of points and pushes these points onto a 
@@ -8,7 +11,7 @@
     @param n The number of points
     @return void
 */
-void graham_scan(stack *st, pointsType points[], int n)
+void graham_scan1(stack *st, pointsType points[], int n)
 {
     int lowest_point_ind, point_ind;
     pointsType popped; //for debugging

@@ -1,13 +1,15 @@
-#include "main.h"
 #include "import-export.h"
-#include <stdio.h>
-#include <string.h>
 
-void export(pointsType points[]){
-
+/*  Exports an array of points to a text file.
+    @param points The array of points to be exported
+    @param numPoints The number of points
+    @return void
+*/
+void export(pointsType points[], int numPoints)
+{
     FILE *fp;
     char fileName[31];
-    int i, j;
+    int i;
     do
     {
         printf("Enter filename (including extension): ");
@@ -25,23 +27,26 @@ void export(pointsType points[]){
         printf("Failed to open file for writing.\n");
         return;
     }
-    fprintf(fp, "%d", j);
+    fprintf(fp, "%d\n", numPoints);
 
-    for (i = 0; i < j; i++) {
+    for (i = 0; i < numPoints; i++) {
         fprintf(fp, "%f   %f\n", points[i].x, points[i].y);
     }
     printf("Successfully Exported!");
     fclose(fp);
 }
 
-
-void import (pointsType points[])
+/*  Imports an array of points from a text file.
+    @param points The array where the points will be stored
+    @param numPoints The address of the number of points
+    @return void
+*/
+void import (pointsType points[], int *numPoints)
 {
     FILE *fp;
     char fileName[31];
-    int eofFound = 0,
-        count = 0,
-        n; //amount of pairs in the file
+    int //eofFound = 0,
+        count = 0;
 
     do
     {
@@ -59,15 +64,15 @@ void import (pointsType points[])
         return;
     }
 
-    fscanf(fp, "%d", &n);
-    while (count < n && fscanf(fp, "%lf   %lf", &points[count].x, &points[count].y) == 2) 
+    fscanf(fp, "%d", numPoints);
+    while (count < *numPoints && fscanf(fp, "%lf   %lf", &points[count].x, &points[count].y) == 2) 
     {
         count++;
     }
-    if (count != n) 
+    if (count != *numPoints) 
     {
         printf("only %d lines were read", count);
     }
     fclose(fp);
-    printf("Successfully imported %d points", count);
+    printf("Successfully imported %d points.", count);
 }

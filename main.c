@@ -1,4 +1,4 @@
-#include <stdio.h>
+/*#include <stdio.h>
 #include "main.h" //temporarily commented para no error sa compilation
 #include "sort.c" 
 #include "stack.c"
@@ -22,7 +22,7 @@ int main()
     int numPoints, low_ind;
     stack pointStack;
 
-    /*//non-colinear points
+    //non-colinear points
     points[0].x = -1; points[0].y = 2;
     points[1].x = -1; points[1].y = 3;
     points[2].x = 1; points[2].y = 1;
@@ -44,7 +44,7 @@ int main()
     points[6].x = -1; points[6].y = 1;//(-1,1)
     points[7].x = 1; points[7].y = 1; //(1,1)
     numPoints = 8;
-    */
+    
 
     // lowest point not at (0,0)
     points[0].x = 1; points[0].y = 1; //(1,1)
@@ -116,7 +116,7 @@ int main()
         printf("Stack currently empty\n\n");
     else  
         printf("Stack currently with elements\n");
-    /**/
+    
 
     //clockwise tests
 
@@ -174,3 +174,4 @@ int main()
     //EXPECTED: (0.0, 0.0), (4.0, 0.0), (4.0, 4.0), (2.0, 5.0), (0.0, 4.0)
     return 0;
 }
+*/
