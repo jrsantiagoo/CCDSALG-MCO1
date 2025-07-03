@@ -1,3 +1,7 @@
+/*  Programmer: Santiago, Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "sort.h"
 
 /*  Swaps the positions of 2 points in an array.

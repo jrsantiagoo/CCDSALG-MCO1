@@ -1,3 +1,7 @@
+/*  Programmer: Ponce
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "stack.h"
 #include <stdio.h>
 

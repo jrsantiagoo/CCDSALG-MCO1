@@ -1,3 +1,7 @@
+/*  Programmer: Ponce, Santiago, Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "graham_scan1.h"
 #include "graham_helpers.c"
 #include "sort.c"

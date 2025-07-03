@@ -1,3 +1,7 @@
+/*  Programmer: Sy
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "import-export.h"
 
 /*  Exports an array of points cointaining the
@@ -11,6 +15,8 @@ void export(pointsType points[], int numPoints)
     FILE *fp;
     char fileName[31];
     int i;
+
+    printf("EXPORT\n");
     do
     {
         printf("Enter filename (including extension): ");
@@ -21,7 +27,7 @@ void export(pointsType points[], int numPoints)
     }
     while(strlen(fileName) >= 30);
 
-    printf("\n Exporting...");
+    printf("\nExporting...");
 
     fp = fopen(fileName, "wt");
     if (fp != NULL) 
@@ -49,6 +55,7 @@ void import (pointsType points[], int *numPoints)
     char fileName[31];
     int  count = 0;
 
+    printf("IMPORT\n");
     do
     {
         printf("Enter filename (including extension): ");
@@ -70,12 +77,12 @@ void import (pointsType points[], int *numPoints)
         }
         if (count != *numPoints) 
         {
-            printf("Only %d lines were read.", count);
+            printf("\nOnly %d lines were read.", count);
         }
         
         fclose(fp);
-        printf("Successfully imported %d points.\n", count);
+        printf("\nSuccessfully imported %d points.\n", count);
     }
     else
-        printf("Could not open file.\n");
+        printf("\nCould not open file.\n");
 }

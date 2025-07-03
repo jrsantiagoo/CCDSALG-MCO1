@@ -1,3 +1,7 @@
+/*  Programmer: Ponce, Santiago
+    Code Tester: Ponce, Santiago, Sy
+*/
+
 #include "graham_helpers.h"
 
 /*  Finds the lowest point in an array of points.
