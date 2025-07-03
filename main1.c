@@ -30,7 +30,7 @@ int main()
         printf("\nGiven Set of Points:\n");
         printPoints(points, numPoints);
         create(&pointStack);
-        graham_scan2(&pointStack, points, numPoints);
+        graham_scan1(&pointStack, points, numPoints);
         printf("Vertices of the Convex Hull:\n");
         printPoints(pointStack.points, pointStack.top + 1);
 

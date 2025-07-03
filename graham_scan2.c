@@ -14,7 +14,6 @@
 void graham_scan2(stack *pointStack, pointsType points[], int numPoints)
 {
     int lowest_point_ind, point_ind;
-    pointsType popped; //for debugging
     lowest_point_ind = findLowestPoint(points, numPoints);
     if(lowest_point_ind != 0)
         swapPoints(&points[0], &points[lowest_point_ind]);
