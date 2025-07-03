@@ -149,11 +149,28 @@ int main()
 
     
     for (i = 0; i < 6; i++){
-        printf("Point %d: (%lf, %lf)\n", i+1, pointStack.points[i].x, pointStack.points[i].y);
+        printf("Point %d: (%lf, %lf)\n\n", i+1, pointStack.points[i].x, pointStack.points[i].y);
     }
         
     //EXPECTED (counterclockwise)): {0, 0}, {1, 2}, {3, 3}, {5, 2}, {4, 0}, {2, -1}
 
-    
+    points[0].x = 0.0; points[0].y = 0.0;
+    points[1].x = 4.0; points[1].y = 0.0;
+    points[2].x = 4.0; points[2].y = 4.0;
+    points[3].x = 0.0; points[3].y = 4.0;
+    points[4].x = 2.0; points[4].y = 2.0;  // Inside point
+    points[5].x = 2.0; points[5].y = 5.0;
+
+    for (i = 0; i < 6; i++){
+        temp = pop(&pointStack);
+    }
+
+    graham_scan(&pointStack, points, size);
+
+    for (i = 0; i < 6; i++){
+        printf("Point %d: (%lf, %lf)\n", i+1, pointStack.points[i].x, pointStack.points[i].y);
+    }
+    printf("Top of stack: (%lf, %lf)", top(&pointStack).x, top(&pointStack).y);
+    //EXPECTED: (0.0, 0.0), (4.0, 0.0), (4.0, 4.0), (2.0, 5.0), (0.0, 4.0)
     return 0;
 }
