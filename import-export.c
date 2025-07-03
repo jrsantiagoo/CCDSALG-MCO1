@@ -1,12 +1,12 @@
 #include "import-export.h"
 
-/*  Exports the point stack cointaining the
+/*  Exports an array of points cointaining the
     vertices of a convex hull to a text file.
     @param points The array of points to be exported
     @param numPoints The number of points
     @return void
 */
-void export(stack pointStack)
+void export(pointsType points[], int numPoints)
 {
     FILE *fp;
     char fileName[31];
@@ -28,10 +28,10 @@ void export(stack pointStack)
         printf("Failed to open file for writing.\n");
         return;
     }
-    fprintf(fp, "%d\n", pointStack.top + 1);
+    fprintf(fp, "%d\n", numPoints);
 
-    for (i = 0; i < pointStack.top + 1; i++) {
-        fprintf(fp, "%lf   %lf\n", pointStack.points[i].x, pointStack.points[i].y);
+    for (i = 0; i < numPoints; i++) {
+        fprintf(fp, "%lf   %lf\n", points[i].x, points[i].y);
     }
     printf("Successfully Exported!");
     fclose(fp);

@@ -2,5 +2,5 @@
 #include <string.h>
 #include "main.h"
 
-void export(stack pointStack);
+void export(pointsType points[], int numPoints);
 void import(pointsType points[], int *numPoints);

@@ -27,7 +27,7 @@ int main()
         graham_scan1(&pointStack, points, numPoints);
         printPoints(pointStack.points, pointStack.top + 1);
 
-        export(pointStack);
+        export(pointStack.points, pointStack.top+1);
     }
 
     return 0;
