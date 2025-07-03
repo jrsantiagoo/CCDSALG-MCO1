@@ -17,24 +17,25 @@ void export(pointsType points[], int numPoints)
         scanf("%30s", fileName);
 
         if (strlen(fileName) >= 30)
-                printf("Filename is too long, maximum of 30 characters only.\n");
+            printf("Filename is too long, maximum of 30 characters only.\n");
     }
-    while (strlen(fileName) >= 30);
+    while(strlen(fileName) >= 30);
 
     printf("\n Exporting...");
 
     fp = fopen(fileName, "wt");
-    if (fp == NULL) {
-        printf("Failed to open file for writing.\n");
-        return;
-    }
-    fprintf(fp, "%d\n", numPoints);
+    if (fp != NULL) 
+    {
+        fprintf(fp, "%d\n", numPoints); //write number of points
 
-    for (i = 0; i < numPoints; i++) {
-        fprintf(fp, "%lf   %lf\n", points[i].x, points[i].y);
+        for (i = 0; i < numPoints; i++) //write coordinates of points
+            fprintf(fp, "%lf   %lf\n", points[i].x, points[i].y);
+        
+        fclose(fp);
+        printf("Successfully Exported!\n");
     }
-    printf("Successfully Exported!");
-    fclose(fp);
+    else 
+        printf("Failed to open file for writing.\n");
 }
 
 /*  Imports an array of points from a text file.
@@ -54,25 +55,27 @@ void import (pointsType points[], int *numPoints)
         scanf("%30s", fileName);
 
         if (strlen(fileName) >= 30)
-                printf("Filename is too long, maximum of 30 characters only.\n");
+            printf("Filename is too long, maximum of 30 characters only.\n");
     }
-    while (strlen(fileName) >= 30);
+    while(strlen(fileName) >= 30);
 
     fp = fopen(fileName, "rt");
-    if (fp == NULL) {
+    if (fp != NULL) 
+    {
+        fscanf(fp, "%d", numPoints); //read number of points
+        //read coordinates
+        while (count < *numPoints && fscanf(fp, "%lf   %lf", &points[count].x, &points[count].y) == 2) 
+        {
+            count++; //count number of points read
+        }
+        if (count != *numPoints) 
+        {
+            printf("Only %d lines were read.", count);
+        }
+        
+        fclose(fp);
+        printf("Successfully imported %d points.\n", count);
+    }
+    else
         printf("Could not open file.\n");
-        return;
-    }
-
-    fscanf(fp, "%d", numPoints);
-    while (count < *numPoints && fscanf(fp, "%lf   %lf", &points[count].x, &points[count].y) == 2) 
-    {
-        count++;
-    }
-    if (count != *numPoints) 
-    {
-        printf("Only %d lines were read.", count);
-    }
-    fclose(fp);
-    printf("Successfully imported %d points.", count);
 }
