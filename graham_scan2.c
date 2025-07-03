@@ -22,37 +22,36 @@ void graham_scan2(stack *pointStack, pointsType points[], int numPoints)
     //only points after the anchor point need to be sorted
     quicksortrecursive(points, 1, numPoints - 1);
 
-    //push first two points
+    //push first point
     push(pointStack, points[0]);
-    push(pointStack, points[1]);
+    if(numPoints > 1)
+    {   //push second point if any
+        push(pointStack, points[1]);
 
-    point_ind = 2;
-    while (point_ind < numPoints)
-    { /*while loop functionality makes it so that if clockwise, 
-        it checks again after popping until counterclockwise,
-        and then moving on to the next point after*/
-        printf("Current point: (%lf, %lf)\n", points[point_ind].x, points[point_ind].y);
-        
-        if(pointStack->top == 0)
-        { //only one point currently in stack
-            push(pointStack, points[point_ind]);
-            point_ind++;
+        point_ind = 2;
+        while (point_ind < numPoints)
+        { /*while loop functionality makes it so that if clockwise, 
+            it checks again after popping until counterclockwise,
+            and then moving on to the next point after*/
+            if(pointStack->top == 0)
+            { //only one point currently in stack
+                push(pointStack, points[point_ind]);
+                point_ind++;
+            }
+            else if (ccw(nextToTop(pointStack), top(pointStack), points[point_ind]) == 0)
+            { //clockwise or colinear
+                pop(pointStack);
+            } 
+            else 
+            { //counter-clockwise
+                push(pointStack, points[point_ind]);
+                point_ind++;
+            }
         }
-        else if (ccw(nextToTop(pointStack), top(pointStack), points[point_ind]) == 0)
-        { //clockwise or straight
-            popped = pop(pointStack);
-            printf("Popped point (%lf, %lf)\n", popped.x, popped.y);
-        } 
-        else 
-        { // counter-clockwise
-            push(pointStack, points[point_ind]);
-            point_ind++;
-        }
-    }
 
-    if(ccw(nextToTop(pointStack), top(pointStack), points[0]) == 0)
-    { // check if first point is colinear with the last two points
-        popped = pop(pointStack);
-        printf("Popped point (%lf, %lf)\n", popped.x, popped.y);
+        if(ccw(nextToTop(pointStack), top(pointStack), points[0]) == 0)
+        { // check if first point is colinear with the last two points
+            pop(pointStack);
+        }
     }
 }

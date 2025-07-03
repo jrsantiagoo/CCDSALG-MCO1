@@ -43,7 +43,6 @@ void push(stack *st, pointsType point)
         st->top++;
         st->nextToTop++;
         st->points[st->top] = point;
-        printf("Pushed\n");
     }
 }
 
@@ -58,7 +57,7 @@ pointsType pop(stack *st)
     temp.x = 0;
     temp.y = 0;
     temp.angle = 0;
-    
+
     if (isEmpty(st))
     {
         printf("Underflow error\n");
@@ -69,7 +68,6 @@ pointsType pop(stack *st)
         pointsType temp = st->points[st->top]; 
         st->top--;
         st->nextToTop--;
-        printf("Popped\n");
         return temp;
     }
 

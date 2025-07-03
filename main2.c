@@ -3,10 +3,14 @@
 #include "graham_scan2.c"
 #include "import-export.c"
 
-// just for checking
-void printPoints(pointsType points[], int n)
+/*  Prints an array of points
+    @param points The array of points
+    @param numPoints The number of points
+    @return void
+*/
+void printPoints(pointsType points[], int numPoints)
 {
-    for(int i = 0; i < n; i++)
+    for(int i = 0; i < numPoints; i++)
     {
         printf("Point %d: %lf  %lf\n", i+1, points[i].x, points[i].y);
     }
@@ -23,8 +27,11 @@ int main()
 
     if(numPoints > 0)
     {
+        printf("\nGiven Set of Points:\n");
+        printPoints(points, numPoints);
         create(&pointStack);
         graham_scan2(&pointStack, points, numPoints);
+        printf("Vertices of the Convex Hull:\n");
         printPoints(pointStack.points, pointStack.top + 1);
 
         export(pointStack.points, pointStack.top+1);
