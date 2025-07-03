@@ -22,8 +22,10 @@ void graham_scan1(stack *pointStack, pointsType points[], int numPoints)
     //only points after the anchor point need to be sorted
     selectionSort(points + 1, numPoints - 1);
 
+    //push first two points
     push(pointStack, points[0]);
     push(pointStack, points[1]);
+    
     point_ind = 2;
     while ( point_ind < numPoints)
     { /*while loop functionality makes it so that if clockwise, 
