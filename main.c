@@ -4,6 +4,7 @@
 #include "sort.h"
 #include "stack.c"
 #include "graham_helpers.c"
+//#include "graham_scan1.c"
 #include "import-export.c"
 
 // just for checking
@@ -81,7 +82,7 @@ int main()
     printf("Quick Sort:\n");
     printPoints(points, numPoints);
 
-    /*
+    
     // TESTING STACKS
     pointsType temp;
     
@@ -113,9 +114,32 @@ int main()
     printf("point 1 y coord: %lf\n", pop(&pointStack).y);
     //check once again if empty
     if (isEmpty(&pointStack))
-        printf("Stack currently empty\n");
+        printf("Stack currently empty\n\n");
     else  
         printf("Stack currently with elements\n");
+/*
+    //Graham Scan tests
+    int size = 6;
+    stack gPointStack;
+
+    pointsType gPoints[MAX];
+    gPoints[0].x = 0; gPoints[0].y = 0;
+    gPoints[1].x = 1; gPoints[1].y = 2;
+    gPoints[2].x = 3; gPoints[2].y = 3;
+    gPoints[3].x = 5; gPoints[3].y = 2;
+    gPoints[4].x = 4; gPoints[4].y = 0; 
+    gPoints[4].x = 2; gPoints[4].y = -1; 
+
+    create(&gPointStack);
+
+    graham_scan(&gPointStack, gPoints, size);
+
+    int i;
+    for (i = 0; i < 6; i++){
+        printf("Point %s: (%s, %s)\n", i+1, gPointStack.points[i].x, gPointStack.points[i].y);
+    }
+        
+    //EXPECTED (counterclockwise): {0, 0}, {1, 2}, {3, 3}, {5, 2}, {4, 0}, {2, -1}
 
     */
     return 0;
