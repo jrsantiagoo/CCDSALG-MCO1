@@ -49,4 +49,10 @@ void graham_scan2(stack *pointStack, pointsType points[], int numPoints)
             point_ind++;
         }
     }
+
+    if(ccw(nextToTop(pointStack), top(pointStack), points[0]) == 0)
+    { // check if first point is colinear with the last two points
+        popped = pop(pointStack);
+        printf("Popped point (%lf, %lf)\n", popped.x, popped.y);
+    }
 }

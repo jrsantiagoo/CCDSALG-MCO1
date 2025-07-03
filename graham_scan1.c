@@ -39,7 +39,7 @@ void graham_scan1(stack *pointStack, pointsType points[], int numPoints)
             point_ind++;
         }
         else if (ccw(nextToTop(pointStack), top(pointStack), points[point_ind]) == 0)
-        { //clockwise or straight
+        { //clockwise or colinear
             popped = pop(pointStack);
             printf("Popped point (%lf, %lf)\n", popped.x, popped.y);
         } 
@@ -48,5 +48,11 @@ void graham_scan1(stack *pointStack, pointsType points[], int numPoints)
             push(pointStack, points[point_ind]);
             point_ind++;
         }
+    }
+
+    if(ccw(nextToTop(pointStack), top(pointStack), points[0]) == 0)
+    { // check if first point is colinear with the last two points
+        popped = pop(pointStack);
+        printf("Popped point (%lf, %lf)\n", popped.x, popped.y);
     }
 }
