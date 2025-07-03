@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "main.h" //temporarily commented para no error sa compilation
 #include "sort.c" 
-#include "sort.h"
 #include "stack.c"
 #include "graham_helpers.c"
 //#include "graham_scan1.c"
@@ -117,11 +116,11 @@ int main()
         printf("Stack currently empty\n\n");
     else  
         printf("Stack currently with elements\n");
-/*
+ 
     //Graham Scan tests
     int size = 6;
     stack gPointStack;
-
+    int i;
     pointsType gPoints[MAX];
     gPoints[0].x = 0; gPoints[0].y = 0;
     gPoints[1].x = 1; gPoints[1].y = 2;
@@ -129,18 +128,21 @@ int main()
     gPoints[3].x = 5; gPoints[3].y = 2;
     gPoints[4].x = 4; gPoints[4].y = 0; 
     gPoints[4].x = 2; gPoints[4].y = -1; 
-
+    
+    for (i = 0; i < 6; i++){
+        printf("Point %s: (%s, %s)\n", i+1, gPointStack.points[i].x, gPointStack.points[i].y);
+    }
     create(&gPointStack);
 
-    graham_scan(&gPointStack, gPoints, size);
+    //graham_scan(&gPointStack, gPoints, size);
 
-    int i;
+    
     for (i = 0; i < 6; i++){
         printf("Point %s: (%s, %s)\n", i+1, gPointStack.points[i].x, gPointStack.points[i].y);
     }
         
-    //EXPECTED (counterclockwise): {0, 0}, {1, 2}, {3, 3}, {5, 2}, {4, 0}, {2, -1}
+    //EXPECTED (counterclockwise)): {0, 0}, {1, 2}, {3, 3}, {5, 2}, {4, 0}, {2, -1}
 
-    */
+    
     return 0;
 }

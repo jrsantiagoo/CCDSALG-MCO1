@@ -25,7 +25,7 @@ void graham_scan(stack *st, pointsType points[], int n)
                             it checks again after popping until counterclockwise,
                             and then moving on to the next point after*/
         printf("Current point: (%s, %s)\n", points[point_ind].x, points[point_ind].y);
-        if (CCW(nextToTop(st), top(st), points[point_ind]) == 0){  //clockwise
+        if (ccw(nextToTop(st), top(st), points[point_ind]) == 0){  //clockwise
             popped = pop(st);
             printf("Popped point (%s, %s)\n", popped.x, popped.y);
         } 

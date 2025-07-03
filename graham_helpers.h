@@ -3,4 +3,4 @@
 
 int findLowestPoint(pointsType points[], int n);
 void calculateAngles(pointsType points[], int n);
-int CCW(pointsType A, pointsType B, pointsType C);
+int ccw(pointsType A, pointsType B, pointsType C);
