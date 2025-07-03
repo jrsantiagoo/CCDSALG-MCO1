@@ -8,7 +8,7 @@ void printPoints(pointsType points[], int n)
 {
     for(int i = 0; i < n; i++)
     {
-        printf("Point %d: %lf  %lf)\n", i+1, points[i].x, points[i].y);
+        printf("Point %d: %lf  %lf\n", i+1, points[i].x, points[i].y);
     }
     printf("\n");
 }
@@ -27,7 +27,7 @@ int main()
         graham_scan1(&pointStack, points, numPoints);
         printPoints(pointStack.points, pointStack.top + 1);
 
-        //export(pointStack.points, numPoints);
+        export(pointStack);
     }
 
     return 0;

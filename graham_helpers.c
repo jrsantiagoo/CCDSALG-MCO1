@@ -64,13 +64,13 @@ void calculateAngles(pointsType points[], int n)
     @param A The first point
     @param B The second point
     @param C The third point to be checked
-    @return 0 if it is clockwise, 1 if it is straight or counterclockwise
+    @return 0 if it is clockwise or straight, 1 if it is or counterclockwise
 */
 int ccw(pointsType A, pointsType B, pointsType C)
 {
     double determinant = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x); 
 
-    if (determinant < 0) // checks if determinant is negative, which means that the three points are oriented clockwise
+    if (determinant <= 0) // checks if determinant is negative, which means that the three points are oriented clockwise
         return 0;
-    return 1; // returns 1 when colinear or counterclockwise
+    return 1; // returns 1 when counterclockwise
 }   
