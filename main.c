@@ -3,7 +3,7 @@
 #include "sort.c" 
 #include "stack.c"
 #include "graham_helpers.c"
-//#include "graham_scan1.c"
+#include "graham_scan1.c"
 #include "import-export.c"
 
 // just for checking
@@ -116,30 +116,41 @@ int main()
         printf("Stack currently empty\n\n");
     else  
         printf("Stack currently with elements\n");
-    /*
+    /**/
+
+    //clockwise tests
+
+    pointsType p, q, r;
+    p.x = 0, p.y = 0;
+    q.x = 1, q.y = 1;
+    r.x = 2, r.y = 0;
+    printf("%d\n", ccw(p, q, r)); //counterclockwise
+
+    p.x = 0, p.y = 0;
+    q.x = 2, q.y = 0;
+    r.x = 1, r.y = 1;
+    printf("%d\n\n", ccw(p, q, r)); //clockwise
+
     //Graham Scan tests
     int size = 6;
-    stack gPointStack;
     int i;
-    pointsType gPoints[MAX];
-    gPoints[0].x = 0; gPoints[0].y = 0;
-    gPoints[1].x = 1; gPoints[1].y = 2;
-    gPoints[2].x = 3; gPoints[2].y = 3;
-    gPoints[3].x = 5; gPoints[3].y = 2;
-    gPoints[4].x = 4; gPoints[4].y = 0; 
-    gPoints[4].x = 2; gPoints[4].y = -1; 
+    points[0].x = 0.0; points[0].y = 0.0;
+    points[1].x = 1.0; points[1].y = 2.0;
+    points[2].x = 3.0; points[2].y = 3.0;
+    points[3].x = 5.0; points[3].y = 2.0;
+    points[4].x = 4.0; points[4].y = 0.0; 
+    points[5].x = 2.0; points[5].y = -1.0; 
     
     for (i = 0; i < 6; i++){
-        printf("Point %s: (%s, %s)\n", i+1, gPointStack.points[i].x, gPointStack.points[i].y);
+        printf("Point %d: (%lf, %lf)\n", i+1, points[i].x,points[i].y);
     }
-    create(&gPointStack);
 
-    //graham_scan(&gPointStack, gPoints, size);
+    graham_scan(&pointStack, points, size);
 
     
     for (i = 0; i < 6; i++){
-        printf("Point %s: (%s, %s)\n", i+1, gPointStack.points[i].x, gPointStack.points[i].y);
-    }*/
+        printf("Point %d: (%lf, %lf)\n", i+1, pointStack.points[i].x, pointStack.points[i].y);
+    }
         
     //EXPECTED (counterclockwise)): {0, 0}, {1, 2}, {3, 3}, {5, 2}, {4, 0}, {2, -1}
 
