@@ -54,6 +54,11 @@ void push(stack *st, pointsType point)
 pointsType pop(stack *st)
 {
     pointsType temp;
+
+    temp.x = 0;
+    temp.y = 0;
+    temp.angle = 0;
+    
     if (isEmpty(st))
     {
         printf("Underflow error\n");

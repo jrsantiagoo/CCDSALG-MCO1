@@ -32,24 +32,28 @@ void selectionSort(pointsType points[], int n)
     {
         min = i;
         for(j = i + 1; j < n; j++)
-        {
-            //select point with smallest angle
+        { //select point with smallest angle
             if(points[j].angle < points[min].angle)
                 min = j;
 
             //when multiple points have the same angle
             else if(points[j].angle == points[min].angle)
-            {
-                //when multiple points are directly above the anchor point
+            {//when multiple points are directly above the anchor point
                 if(points[j].angle == RAD_OF_90)
-                {
-                    //select higher point
-                    if(points[j].y > points[min].y)
+                { //select closer point to anchor point
+                    if(points[j].y < points[min].y)
                         min = j;
                 }
-                //select left most point
-                else if(points[j].x < points[min].x)
-                    min = j;
+                else if(points[j].angle < RAD_OF_90)
+                { //select closer point to anchor point
+                    if(points[j].x < points[min].x)
+                        min = j;
+                }
+                else if(points[j].angle > RAD_OF_90)
+                { //select closer point to anchor point
+                    if(points[j].x > points[min].x)
+                        min = j;
+                }
             }
         }
         
@@ -98,23 +102,33 @@ int partition(pointsType points[], int min, int max)
     for (j = min; j < max; j++)
     {
         //when angle is the same as the pivot
-        if (points[j].angle == pivot)
-        {
-            //when multiple points are directly above the anchor point
-            if (points[j].angle == RAD_OF_90)
-            {
-                //place point with higher points first
-                if (points[j].y > points[max].y)
+        if(points[j].angle == pivot)
+        {//when multiple points are directly above the anchor point
+            if(points[j].angle == RAD_OF_90)
+            {//place lower points first
+                if(points[j].y < points[max].y)
                 {
                     swapPoints(&points[i], &points[j]);
                     i++;
                 }
             }
-            //place left most points first
-            else if (points[j].x < points[j].x)
+            //place closer points first
+            else if(points[j].angle < RAD_OF_90)
             {
-                swapPoints(&points[i], &points[j]);
-                i++;
+                if(points[j].x < points[max].x)
+                {
+                    swapPoints(&points[i], &points[j]);
+                    i++;
+                }
+            }
+            //place closer points first
+            else if(points[j].angle > RAD_OF_90)
+            {
+                if(points[j].x > points[max].x)
+                {
+                    swapPoints(&points[i], &points[j]);
+                    i++;
+                }
             }
         }
         //when angle is less than the pivot
