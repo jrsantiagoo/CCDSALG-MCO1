@@ -32,6 +32,7 @@ int main()
     printf("|  / ___/__  ___ _  _______ __   / // /_ __/ / / |\n");
     printf("| / /__/ _ \\/ _ \\ |/ / -_) \\ /  / _  / // / / /  |\n");
     printf("| \\___/\\___/_//_/___/\\__/_\\_\\  /_//_/\\_,_/_/_/   |\n");
+    printf("|                 (SLOW VERSION)                 |\n");
     printf("|                  Prepared by:                  |\n");
     printf("|            Ponce, Jean Rondel - S11            |\n");
     printf("|           Santiago, Juan Ramon - S12           |\n");
