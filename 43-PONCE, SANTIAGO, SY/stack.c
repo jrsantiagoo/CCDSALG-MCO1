@@ -30,7 +30,8 @@ int isFull(stack *st)
     @param st The address of the stack
     @return 0 if the stack is not empty, 1 if the stack is empty
 */
-int isEmpty(stack *st){
+int isEmpty(stack *st)
+{
     return st->top <= -1;
 }
 
@@ -43,7 +44,8 @@ void push(stack *st, pointsType point)
 {
     if (isFull(st))
         printf("Overflow error\n");
-    else{
+    else
+    {
         st->top++;
         st->nextToTop++;
         st->points[st->top] = point;

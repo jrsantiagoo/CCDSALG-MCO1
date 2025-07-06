@@ -2,7 +2,8 @@
 #define STACK_H
 #include "main.h"
 
-typedef struct {
+typedef struct 
+{
     pointsType points[MAX];
     int top, nextToTop;
 } stack;

@@ -77,7 +77,7 @@ void selectionSort(pointsType points[], int n)
     @param min The highest index of the part of an array to be sorted
     @return void
 */
-void quicksortrecursive(pointsType *points, int min, int max)
+void quicksortrecursive(pointsType points[], int min, int max)
 {
     if (min < max)
     {

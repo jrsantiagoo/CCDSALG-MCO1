@@ -77,7 +77,8 @@ void import (pointsType points[], int *numPoints)
         }
         if (count != *numPoints) 
         {
-            printf("\nOnly %d lines were read.", count);
+            printf("\nOnly %d points were read.", count);
+            *numPoints = count;
         }
         
         fclose(fp);

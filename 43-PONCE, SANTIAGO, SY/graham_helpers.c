@@ -27,7 +27,7 @@ int findLowestPoint(pointsType points[], int n)
     return min;
 }
 
-/*  Calculates the polar angles made by the anchor point(the first
+/*  Calculates the polar angles made by the anchor point (the first
     point in the array) and the rest of the points in the array.
     @param points The array of points
     @param n The number of points
