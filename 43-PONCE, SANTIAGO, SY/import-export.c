@@ -13,19 +13,19 @@
 void export(pointsType points[], int numPoints)
 {
     FILE *fp;
-    char fileName[31];
+    char fileName[21];
     int i;
 
     printf("EXPORT\n");
     do
     {
         printf("Enter filename (including extension): ");
-        scanf("%30s", fileName);
+        scanf("%20s", fileName);
 
-        if (strlen(fileName) >= 30)
-            printf("Filename is too long, maximum of 30 characters only.\n");
+        if (strlen(fileName) >= 20)
+            printf("Filename is too long, maximum of 20 characters only.\n");
     }
-    while(strlen(fileName) >= 30);
+    while(strlen(fileName) >= 20);
 
     printf("\nExporting...");
 
@@ -52,19 +52,19 @@ void export(pointsType points[], int numPoints)
 void import (pointsType points[], int *numPoints)
 {
     FILE *fp;
-    char fileName[31];
+    char fileName[21];
     int  count = 0;
 
     printf("IMPORT\n");
     do
     {
         printf("Enter filename (including extension): ");
-        scanf("%30s", fileName);
+        scanf("%20s", fileName);
 
-        if (strlen(fileName) >= 30)
-            printf("Filename is too long, maximum of 30 characters only.\n");
+        if (strlen(fileName) >= 20)
+            printf("Filename is too long, maximum of 20 characters only.\n");
     }
-    while(strlen(fileName) >= 30);
+    while(strlen(fileName) >= 20);
 
     fp = fopen(fileName, "rt");
     if (fp != NULL) 
