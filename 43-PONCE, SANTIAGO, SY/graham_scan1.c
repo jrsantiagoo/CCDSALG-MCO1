@@ -2,6 +2,7 @@
     Code Tester: Ponce, Santiago, Sy
 */
 
+#include <time.h>
 #include "graham_scan1.h"
 #include "graham_helpers.c"
 #include "sort.c"
@@ -18,6 +19,11 @@
 void graham_scan1(stack *pointStack, pointsType points[], int numPoints)
 {
     int lowest_point_ind, point_ind;
+    clock_t time_start; //start time 
+    clock_t time_end;   //end time
+
+    time_start = clock();
+
     lowest_point_ind = findLowestPoint(points, numPoints);
     if(lowest_point_ind != 0)
         swapPoints(&points[0], &points[lowest_point_ind]);
@@ -56,5 +62,9 @@ void graham_scan1(stack *pointStack, pointsType points[], int numPoints)
         { // check if first point is colinear with the last two points
             pop(pointStack);
         }
-    } 
+    }
+
+    time_end = clock();
+
+    printf("\nTime Elapsed: %lf ms\n\n", (double)(time_end - time_start));
 }
