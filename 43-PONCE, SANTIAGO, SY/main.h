@@ -5,11 +5,16 @@
 //90 degrees in radians
 #define RAD_OF_90 90 * (3.14159265358979323846 / 180)
 
+/*  The struct that represents a point on a Cartesian Plane.
+    @param x The x-coordinate
+    @param y The y-coordinate
+    @param angle The polar angle created by the point and an anchor point
+*/
 typedef struct
 {
-    double  x, //x-coordinate
-            y, //y-coordinate
-            angle; //angle created relative to an anchor point
+    double  x,
+            y,
+            angle;
 } pointsType;
 
 #endif
