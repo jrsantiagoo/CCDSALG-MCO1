@@ -74,7 +74,7 @@ int ccw(pointsType A, pointsType B, pointsType C)
 {
     double determinant = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x); 
 
-    if (determinant <= 0) // checks if determinant is negative, which means that the three points are oriented clockwise
+    if (determinant <= 0) // checks if determinant is negative, which means that the three points are oriented clockwise or colinear
         return 0;
     return 1; // returns 1 when counterclockwise
 }   
