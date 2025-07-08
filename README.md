@@ -12,7 +12,7 @@ This project simulates a program that will compute the convex hull of a given se
 git clone https://github.com/PrinceMPS/CCDSALG-MCO1.git
 ```
 
-### Compile and run (Java 17+ required)
+### Compile and run 
 
 ```
 cd CCDSALG-MCO1
